@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You 🌸</title>
+    <!-- Google Fonts: Quicksand for that rounded, friendly feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Lottie Web for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <!-- Confetti for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Load Local Animation Data -->
+    <script src="assets/animations.js"></script>
+  </head>
+  <body>
+    <!-- Background Music (Optional, muted by default for browser policy, user can enable if you add a toggle) -->
+    <!-- <audio id="bg-music" loop>
+        <source src="your-music-url.mp3" type="audio/mpeg">
+    </audio> -->
+
+    <main class="card">
+      <!-- Main Lottie Character -->
+      <!-- USER TO DO: Replace 'src' with your specific Lottie JSON URL -->
+      <div class="lottie-container" id="main-lottie-container">
+        <div
+          id="hero-lottie"
+          style="width: 250px; height: 250px; margin: 0 auto"
+        ></div>
+      </div>
+
+      <!-- Butterfly Overlay for Success -->
+      <div id="butterfly-overlay" class="butterfly-overlay hidden"></div>
+
+      <!-- SCREEN 1: Landing -->
+      <div id="screen-landing" class="screen active">
+        <h1 class="bounce-in">Hii Tipiii babe 🌸</h1>
+        <p class="main-text">
+          I made a lill something <br />
+          for you.
+        </p>
+        <p class="subtext">
+          First things first<br />go drink water 🥛<br /><br />
+          don’t lie. i’ll know.<br />
+          tap when you’re done 💗
+        </p>
+        <button
+          class="btn-primary hearts-fill"
+          onclick="nextScreen('screen-landing', 'screen-transition')"
+        >
+          continue →
+        </button>
+      </div>
+
+      <!-- SCREEN 2: Transition -->
+      <div id="screen-transition" class="screen hidden">
+        <h1 class="fade-in">There’s something I<br />wanted to ask you…</h1>
+        <p class="subtext">(i’ve been rehearsing this in my head)</p>
+        <button
+          class="btn-primary"
+          onclick="nextScreen('screen-transition', 'screen-decoy')"
+        >
+          okay, tell me →
+        </button>
+      </div>
+
+      <!-- SCREEN 2.5: Decoy (Dancing Cat) -->
+      <div id="screen-decoy" class="screen hidden">
+        <h1 class="bounce-in">how do you like my new moves? 🕺🏻</h1>
+        <p class="subtext">
+          kidding 🤍<br />i’m just building up the courage<br />to ask you
+          something… <br />
+          <br />
+          my stomach’s full of butterflies<br />and they won’t sit still 🦋
+        </p>
+        <button class="btn-primary fade-in-delayed" onclick="decoyTransition()">
+          okay… go on →
+        </button>
+      </div>
+
+      <!-- SCREEN 3: Question -->
+      <div id="screen-question" class="screen hidden">
+        <h1 class="pulse">Will you be my Valentine?</h1>
+        <p class="subtext">
+          Not just for the date.<br />But for the laughs, the chaos,<br />and
+          the tiny moments in between and forever.
+        </p>
+        <div class="buttons-container">
+          <button class="btn-primary" id="btn-yes">Yes 💗</button>
+          <button class="btn-secondary no-btn-pill" id="btn-no">
+            <span class="no-text">No 🥺</span>
+            <div id="no-btn-cat" class="no-btn-cat"></div>
+          </button>
+          <p
+            id="no-btn-msg"
+            class="tiny-text hidden"
+            style="position: absolute; width: 200px; pointer-events: none"
+          >
+            okay… I’ll stop running 😿
+          </p>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: Success (Dynamically shown) -->
+      <div id="screen-success" class="screen hidden">
+        <h1 class="celebrate">I knew it.</h1>
+        <p class="main-text">I just wanted to hear it from you 💕</p>
+        <p class="subtext">
+          Happy Valentine’s Day 💌<br />You make my days softer.<br /><br />I
+          love youuuu 💋
+        </p>
+        <p class="tiny-text">ps: you’re kinda stuck with me now 😌</p>
+      </div>
+    </main>
+
+    <!-- EASTER EGG OVERLAY -->
+    <div id="easter-egg-overlay" class="hidden">
+      <div class="easter-egg-content">
+        <!-- USER TO DO: Replace with a shy/blushing Lottie if available -->
+        <lottie-player
+          src="https://assets3.lottiefiles.com/packages/lf20_0yfsb3a1.json"
+          background="transparent"
+          speed="1"
+          style="width: 120px; height: 120px; margin: 0 auto"
+          loop
+          autoplay
+        >
+        </lottie-player>
+        <p class="easter-text">
+          hey…<br />if you’re seeing this,<br />it means you lingered.
+        </p>
+        <p class="easter-text">i like that about you 💗</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
